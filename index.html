@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emma & James — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1f3d2e; --moss:#4a6b4f; --sage:#a9bfa3; --cream:#f6f0df; --paper:#fbf7ea; --ink:#22301f;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
+p{margin:0 0 1em}
+section{padding:88px 24px}
+.wrap{max-width:640px;margin:0 auto;text-align:center}
+h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--forest);margin-bottom:.5em}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+
+/* Hero */
+.hero{background:var(--forest);color:var(--cream);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:48px 24px}
+.hero .inner{position:relative;z-index:1}
+.hero .pre{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--sage);margin-bottom:1.2rem}
+.hero h1{font-size:clamp(3.4rem,13vw,7.5rem);letter-spacing:.01em}
+.hero h1 .amp{font-style:italic;color:var(--sage);padding:0 .12em}
+.hero .date{margin-top:2rem;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.hero .where{color:var(--sage);margin-top:.4rem}
+.leaf{position:absolute;width:min(46vw,380px);color:var(--moss);opacity:.55}
+.leaf.tl{top:-30px;left:-40px}
+.leaf.br{bottom:-30px;right:-40px;transform:rotate(180deg)}
+.btn{display:inline-block;margin-top:2.4rem;padding:.9em 2.2em;border:1px solid var(--cream);color:var(--cream);text-decoration:none;font-size:.95rem;letter-spacing:.12em;transition:background .25s,color .25s;background:transparent;font-family:var(--sans);cursor:pointer}
+.btn:hover{background:var(--cream);color:var(--forest)}
+
+/* Welcome */
+.welcome{background:var(--paper)}
+.welcome p{font-family:var(--serif);font-size:1.5rem;line-height:1.55;color:var(--forest)}
+#guestLine{font-style:italic;color:var(--moss)}
+
+/* Countdown */
+.count{background:var(--sage);color:var(--forest)}
+.count h2{color:var(--forest)}
+.clock{display:flex;justify-content:center;gap:clamp(14px,5vw,40px);margin-top:1.5rem}
+.clock div{min-width:64px}
+.clock b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,9vw,4.2rem);line-height:1}
+.clock span{font-size:.9rem}
+
+/* Details */
+.details .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:2.5rem;text-align:left}
+.card{background:var(--paper);border-left:3px solid var(--moss);padding:24px 26px}
+.card h3{font-size:1.7rem;color:var(--forest);margin-bottom:.4em}
+.card p{margin:0}
+.timeline{list-style:none;padding:0;margin:3rem auto 0;max-width:420px;text-align:left}
+.timeline li{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid rgba(74,107,79,.3)}
+.timeline time{min-width:78px;font-family:var(--serif);font-size:1.3rem;color:var(--moss)}
+
+/* RSVP */
+.rsvp{background:var(--forest);color:var(--cream)}
+.rsvp h2{color:var(--cream)}
+.rsvp p.lead{color:var(--sage)}
+.field{margin-bottom:20px;text-align:left}
+label,legend{display:block;font-size:.95rem;margin-bottom:6px;color:var(--sage);padding:0}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;padding:12px 14px;border:1px solid var(--moss);background:rgba(246,240,223,.08);color:var(--cream);font:inherit;border-radius:0}
+input::placeholder,textarea::placeholder{color:rgba(246,240,223,.5)}
+fieldset{border:0;padding:0;margin:0 0 20px;text-align:left}
+.choices{display:flex;gap:12px;flex-wrap:wrap}
+.choices label{display:flex;align-items:center;gap:8px;color:var(--cream);margin:0;padding:10px 16px;border:1px solid var(--moss);cursor:pointer}
+.choices input{accent-color:var(--sage)}
+.choices label:has(input:checked){background:var(--cream);color:var(--forest)}
+.err{color:#ffd9c9;min-height:1.4em;font-size:.95rem}
+.thanks{border:1px solid var(--moss);padding:36px 24px}
+.thanks h3{font-size:2.2rem;color:var(--cream);margin-bottom:.4em}
+[hidden]{display:none!important}
+
+footer{background:var(--paper);text-align:center;padding:40px 24px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--moss)}
+
+/* One entrance: hero text on load */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .inner>*{animation:rise 1s ease both}
+.hero .inner>*:nth-child(2){animation-delay:.15s}
+.hero .inner>*:nth-child(3){animation-delay:.3s}
+.hero .inner>*:nth-child(4){animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="leaf tl" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 10 C60 60 100 100 190 150"/><g fill="currentColor" fill-opacity=".35"><path d="M40 40c4-24 22-30 34-30-2 18-14 30-34 30z"/><path d="M60 62c22-10 38-2 46 8-18 8-34 6-46-8z"/><path d="M88 84c4-22 24-26 36-24-4 18-16 28-36 24z"/><path d="M112 104c20-8 36 0 44 10-18 8-34 4-44-10z"/><path d="M138 124c6-20 24-22 34-18-4 16-16 24-34 18z"/><path d="M26 28c-16 6-20 22-18 32 14-4 22-16 18-32z"/><path d="M52 52c-18 2-26 16-26 26 16-2 26-12 26-26z"/></g></svg>
+  <svg class="leaf br" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 10 C60 60 100 100 190 150"/><g fill="currentColor" fill-opacity=".35"><path d="M40 40c4-24 22-30 34-30-2 18-14 30-34 30z"/><path d="M60 62c22-10 38-2 46 8-18 8-34 6-46-8z"/><path d="M88 84c4-22 24-26 36-24-4 18-16 28-36 24z"/><path d="M112 104c20-8 36 0 44 10-18 8-34 4-44-10z"/><path d="M138 124c6-20 24-22 34-18-4 16-16 24-34 18z"/><path d="M26 28c-16 6-20 22-18 32 14-4 22-16 18-32z"/><path d="M52 52c-18 2-26 16-26 26 16-2 26-12 26-26z"/></g></svg>
+  <div class="inner">
+    <p class="pre">Together with their families</p>
+    <h1>Emma<span class="amp">&amp;</span>James</h1>
+    <p class="date">Saturday, 18 September 2027</p>
+    <p class="where">The Garden House</p>
+    <a class="btn" href="#rsvp">RSVP</a>
+  </div>
+</header>
+
+<section class="welcome">
+  <div class="wrap">
+    <p id="guestLine">You are warmly invited</p>
+    <p>We would be honoured to have you celebrate our wedding with us, among the greenery, good food and the people we love most.</p>
+  </div>
+</section>
+
+<section class="count">
+  <div class="wrap">
+    <h2>Until we say “I do”</h2>
+    <div class="clock" role="timer" aria-live="off">
+      <div><b id="d">0</b><span>days</span></div>
+      <div><b id="h">0</b><span>hours</span></div>
+      <div><b id="m">0</b><span>minutes</span></div>
+      <div><b id="s">0</b><span>seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="wrap">
+    <h2>The day</h2>
+    <div class="grid">
+      <div class="card"><h3>Ceremony</h3><p>4:00 PM<br>The Garden House lawn<br>12 Fern Lane</p></div>
+      <div class="card"><h3>Reception</h3><p>5:30 PM until late<br>The Glasshouse<br>Dinner, speeches and dancing</p></div>
+    </div>
+    <ul class="timeline">
+      <li><time>3:30 PM</time><span>Guests arrive</span></li>
+      <li><time>4:00 PM</time><span>Ceremony</span></li>
+      <li><time>5:30 PM</time><span>Dinner and drinks</span></li>
+      <li><time>8:00 PM</time><span>First dance</span></li>
+    </ul>
+    <p style="margin-top:2.5rem">Dress code: garden formal. Greens and neutrals are welcome; please leave white to the bride.</p>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <div class="wrap">
+    <h2>Will you join us?</h2>
+    <p class="lead">Please reply by 18 July 2027.</p>
+    <form id="rsvpForm" novalidate>
+      <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" placeholder="Full name"></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div>
+      <fieldset>
+        <legend>Can you make it?</legend>
+        <div class="choices">
+          <label><input type="radio" name="attend" value="yes"> Joyfully accept</label>
+          <label><input type="radio" name="attend" value="no"> Regretfully decline</label>
+        </div>
+      </fieldset>
+      <div class="field" id="guestsField"><label for="guests">Number of guests (including you)</label><input type="number" id="guests" min="1" max="6" value="1"></div>
+      <div class="field"><label for="note">Dietary needs or a message for us</label><textarea id="note" rows="3"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" style="margin-top:0">Send RSVP</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>
+      <h3 id="thanksTitle">Thank you</h3>
+      <p id="thanksText"></p>
+    </div>
+  </div>
+</section>
+
+<footer>Emma &amp; James · 18.09.2027</footer>
+
+<script>
+// Personalise greeting: add ?guest=Name to the link
+(function(){
+  var g = new URLSearchParams(location.search).get('guest');
+  if (g) document.getElementById('guestLine').textContent = 'Dear ' + g.slice(0,60) + ', you are warmly invited';
+})();
+
+// Countdown (ceremony: 18 Sep 2027, 4:00 PM local time)
+(function(){
+  var target = new Date(2027, 8, 18, 16, 0, 0).getTime();
+  var els = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function tick(){
+    var diff = Math.max(0, target - Date.now());
+    els.d.textContent = Math.floor(diff/864e5);
+    els.h.textContent = Math.floor(diff%864e5/36e5);
+    els.m.textContent = Math.floor(diff%36e5/6e4);
+    els.s.textContent = Math.floor(diff%6e4/1e3);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// RSVP
+(function(){
+  var form = document.getElementById('rsvpForm');
+  var guestsField = document.getElementById('guestsField');
+  form.addEventListener('change', function(){
+    var v = form.querySelector('input[name=attend]:checked');
+    guestsField.hidden = !!(v && v.value === 'no');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var attend = form.querySelector('input[name=attend]:checked');
+    var err = document.getElementById('err');
+    if (!name) { err.textContent = 'Please enter your name.'; return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+    if (!attend) { err.textContent = 'Please choose whether you can make it.'; return; }
+    err.textContent = '';
+    var yes = attend.value === 'yes';
+    document.getElementById('thanksTitle').textContent = yes ? 'We can’t wait to see you' : 'We’ll miss you';
+    document.getElementById('thanksText').textContent = yes
+      ? 'Thank you, ' + name + '. Your RSVP is in, and we’ll be in touch with more details soon.'
+      : 'Thank you for letting us know, ' + name + '. You’ll be in our thoughts on the day.';
+    form.hidden = true;
+    document.getElementById('thanks').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
